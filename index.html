@@ -1,0 +1,137 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AI 수업 대참사! 교실을 구하라</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#ffedbd;background-image:radial-gradient(#d1ae703d 1.4px,transparent 1.5px);background-size:17px 17px;color:#20223d;font:700 16px system-ui,sans-serif;user-select:none;word-break:keep-all}main{max-width:880px;margin:auto;padding:12px 14px 22px}button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button{border:2.5px solid #23223d;background:#fffdf0;border-radius:14px;box-shadow:0 4px #23223d;padding:8px 13px;transition:transform .12s}button:active{transform:translateY(3px);box-shadow:0 1px}button:focus-visible{outline:4px solid #ff4384}header,.flex,.stats,#bar{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:13px}h1{margin:0;font-size:clamp(20px,4vw,35px);letter-spacing:-.07em;font-weight:1000;transform:rotate(-2deg)}h1 i{color:#ee4840;font-style:normal}small{font-size:12px}header button{font-size:13px;padding:7px 10px}.stats{background:#24243f;color:white;padding:10px 19px;border-radius:18px 18px 0 0;font-size:14px}.stats b{font-size:24px;color:#ffdc55;font-variant-numeric:tabular-nums}.stats>div{white-space:nowrap}.meter{width:26%;font-size:12px}.track{height:11px;background:#575771;border-radius:8px;overflow:hidden;margin-top:4px}.track div{height:100%;background:#ff6475;transition:width .2s}#room{padding:14px;background:#24746b;border:4px solid #24243f;border-top:0;border-radius:0 0 23px 23px;box-shadow:0 5px #24243f}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}#grid button{height:clamp(148px,21vh,206px);position:relative;overflow:hidden;padding:0;background:#a2d8bd;box-shadow:0 4px #183c45;border:3px solid #21233e;isolation:isolate}#grid button:before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,#fff5,transparent 65%)}#grid button.hot{background:#ffce65;border-color:#fff4ad}#grid button.urgent{background:#ff8265;border-color:#ffded5;animation:pulse .55s infinite alternate}#grid button.target{outline:4px solid #fff;transform:scale(1.035);z-index:2}#grid button.good{background:#a1ea70}#grid button.bad{animation:shake .24s;background:#ff826b}.kid{height:75%;width:100%;position:absolute;bottom:-4%;left:0;transform-origin:50% 90%;animation:bob 3s infinite alternate ease-in-out}.hot .kid{animation:bob .42s infinite alternate ease-in-out}.good .kid{animation:jump .4s}.desk{position:absolute;bottom:0;left:0;width:100%;height:15%;background:#e89b56;border-top:3px solid;border-bottom:5px solid #ba643a}.desk b{position:relative;top:-5px;display:inline-block;background:#fff3ce;padding:1px 10px;font-size:13px;border:2px solid;border-radius:6px}.msg{position:absolute;top:6%;left:4%;width:92%;font-size:clamp(14px,2vw,18px);line-height:1.25;z-index:1}.hot .msg,.good .msg,.bad .msg{padding:6px 2px;border-radius:11px;background:white;border:2px solid #22243e;animation:pop .2s}.msg:empty{display:none}.life{position:absolute;bottom:0;left:0;height:5px;background:#fd455e}.status{color:#fcffe6;text-align:center;font-size:15px;padding:2px 0 14px;min-height:32px}#bar{padding:15px 1px 9px;font-size:14px}#power{font-size:13px;background:#ded3fa;padding:7px 12px}#power.ready{background:#b8ff59;animation:pulse .6s infinite alternate}#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}#cards button{touch-action:none;padding:10px 2px;position:relative;background:var(--c);font-weight:900;font-size:18px}#cards b{display:block;font-size:29px;line-height:1.3}#cards small{font-weight:600;display:block}#cards button.sel{transform:translateY(-6px);outline:4px solid white;box-shadow:0 7px #24243f}#cards em{position:absolute;top:7px;left:9px;font:700 12px monospace}#go,.primary{width:100%;margin-top:16px;padding:13px;background:#ffda43;font-weight:900;font-size:19px}footer{text-align:center;font-size:12px;margin-top:14px;opacity:.82}dialog{background:#fff9e6;color:inherit;max-width:min(425px,93vw);border:4px solid;border-radius:23px;box-shadow:0 7px #23223d;text-align:center;padding:25px}dialog::backdrop{background:#171731be}dialog h2{margin:7px 0;font-size:28px;letter-spacing:-1px}dialog p{line-height:1.5;font-size:15px}dialog button{margin:6px}dialog a{display:block;margin:16px auto 6px;color:#17685e;font-size:14px}.rank{font-size:55px;font-weight:1000;color:#f45237}.fly{position:fixed;pointer-events:none;z-index:5;transform:translate(-50%,-115%) rotate(-6deg);padding:10px 16px;border-radius:12px;border:3px solid;box-shadow:0 4px}.float{position:absolute;z-index:4;left:50%;top:50%;color:white;text-shadow:0 2px 2px #152040,1px 0 3px #152040;font-size:28px;animation:float .85s forwards;pointer-events:none;white-space:nowrap}.star{position:fixed;pointer-events:none;width:9px;height:13px;z-index:6}body.freeze #room{background:#3666aa}body.danger .stats{background:#892b45}
+@keyframes bob{to{transform:translateY(4%) rotate(2deg)}}@keyframes pulse{to{filter:brightness(1.15)}}@keyframes shake{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}@keyframes jump{50%{transform:translateY(-15%)}}@keyframes pop{from{transform:scale(.6)}}@keyframes float{from{transform:translate(-50%,0)}to{transform:translate(-50%,-170%);opacity:0}}
+@media(max-width:620px){main{padding:8px}header{margin-bottom:10px}header button{font-size:12px;padding:6px 8px}header small{font-size:10px}.stats{font-size:11px;padding:8px 10px;gap:4px}.stats b{font-size:18px}.meter{font-size:10px}#room{padding:7px 6px 10px;border-width:3px}#grid{gap:8px 5px}#grid button{height:clamp(125px,21svh,170px);border-width:2px}.msg{font-size:clamp(12px,3.45vw,15px);left:2%;width:96%;top:3%}.kid{height:65%;bottom:1%}.desk b{font-size:11px;padding:1px 6px}.status{font-size:13px;padding:2px 0 7px;min-height:27px}#bar{font-size:12px;padding:13px 0 10px}#power{font-size:12px;padding:5px 7px}#cards{gap:5px}#cards button{font-size:clamp(12px,3.55vw,16px);padding:7px 0}#cards b{font-size:23px}#cards small{font-size:10px;letter-spacing:-.6px}#cards em{display:none}#go{font-size:16px;margin-top:12px;padding:10px}footer{font-size:10px}h1{font-size:clamp(17px,5vw,25px)}.float{font-size:20px}}
+@media(max-height:520px) and (orientation:landscape){main{max-width:740px}header{margin-bottom:6px}h1{font-size:19px}#grid button{height:96px}#room{padding:3px 5px 7px}.status{min-height:20px;padding:0;font-size:12px}#grid{gap:6px}.msg{font-size:12px}.stats{padding:2px 10px}.stats b{font-size:16px}#cards b,#cards small{display:none}#cards button{font-size:14px;padding:5px}#bar{padding:7px 0}.desk b{font-size:10px}#power{padding:3px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+@media(min-width:621px) and (max-height:780px){#grid button{height:clamp(115px,19vh,146px)}#room{padding:10px}.status{padding-bottom:7px;min-height:26px}#cards button{padding:5px}#cards b{font-size:21px}header{margin-bottom:8px}#bar{padding-top:10px}.stats{padding:5px 15px}} @media(max-width:620px) and (max-height:700px){#grid button{height:18svh;min-height:106px}#go{margin-top:10px;padding:8px}footer{margin-top:8px}} #cards button.guide{outline:4px solid #174a45;box-shadow:0 6px #1b2137,0 0 0 7px white;z-index:2}
+#cards button.guide:after{content:"👆";position:absolute;bottom:-12px;right:0;font-size:29px;animation:press .75s infinite alternate;pointer-events:none;filter:drop-shadow(1px 2px 1px #734c21aa)}
+@keyframes press{to{transform:translateY(-10px) scale(.88)}}
+#cards button.flash{background:#23233e;color:white;transform:translateY(-4px)}
+#tip{color:white;font-size:clamp(13px,2vw,17px)}
+#hint{font-weight:900}#power:disabled{opacity:.65;cursor:default}
+#grid button.hot{box-shadow:0 0 0 2px #ffdb4c,0 5px #132737}
+#grid button.hot .msg{color:#9a3419}
+#grid button.good .msg{color:#146435}
+#go{background:#24243f;color:white}
+#guide{display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 5px;margin:0 0 11px;border:2px solid;border-radius:13px;background:#fff9e9;font-size:14px;text-align:center}
+#guide b{color:#b63a28}#guide[hidden]{display:none}
+@media(max-width:620px){#guide{font-size:12px;gap:6px}#cards button.guide:after{font-size:23px}#grid button{height:clamp(108px,19svh,160px)}#hint{font-size:12px}}
+@media(max-height:680px){#guide{padding:4px;font-size:11px;margin-bottom:5px}#grid button{height:17svh}#cards button{padding:3px 0}}
+@media(prefers-reduced-motion:reduce){#cards button.guide:after{animation:none}}
+header small{font-size:clamp(10px,2.7vw,13px)}#cards button:disabled{opacity:.65}#go{background:#233053;color:white}#cards button.guide:after{right:-3px;bottom:-9px}dialog{max-height:92svh;overflow:auto}
+@media(max-width:620px){#grid button{height:clamp(109px,17svh,157px)}#cards button{padding:6px 1px}#guide{font-size:11px;gap:6px}header>div:first-child{line-height:1.2}#cards button.guide:after{font-size:21px}}
+@media(max-width:350px){header small{font-size:9px}header button{padding:5px}#cards small{font-size:9px}}
+</style>
+<main><header><div><small>중앙대 K-MOOC · AI로 수업 혁신하기</small><h1>AI 수업 <i>대참사!</i></h1></div><div class=flex><button id=sound>소리 켜기</button><button id=pause>도움말</button></div></header>
+<div id=guide><b>선생님 미션</b><span>학생의 말풍선을 읽고 카드 하나를 눌러요.</span></div><noscript>이 화면에서는 게임을 실행할 수 없어요. HTML 파일을 내려받아 Chrome 또는 Edge로 열어 주세요.</noscript><div class=stats><div>시간 <b id=time>90</b>초</div><div>점수 <b id=score>0</b></div><div>콤보 <b id=combo>0</b></div><div class=meter>혼란도 <span id=heat>0%</span><div class=track><div id=fill></div></div></div></div>
+<section id=room><div id=tip class=status aria-live=polite></div><div id=grid></div></section>
+<div id=bar><span id=hint>말풍선에 맞는 카드 누르기</span><button id=power>❄ 시간 정지 0/5</button></div>
+<div id=cards></div><button id=go>90초 교실 구조 시작 ▶</button>
+<footer>중앙대학교 K-MOOC 〈AI로 수업 혁신하기〉 연계 게임 · 가상 수업</footer></main><dialog id=modal></dialog>
+<script>
+const $=id=>document.getElementById(id),set=(id,v)=>$(id).textContent=v
+const cards=[['내 말로','직접 설명','✎','#ffdb58'],['사실 확인','근거 찾기','⌕','#89dbff'],['정보 보호','개인정보 가리기','▣','#f6afde'],['한 줄 힌트','다음 시도 돕기','✦','#a3e59a']]
+const bank=[
+[['AI 글 복붙!','내 말로 썼어!'],['AI가 대신 발표!','내가 발표할게!'],['뜻 몰라도 제출!','이젠 설명해!'],['AI 답만 외울래','이유도 말할게!']],
+[['달은 별이래!','지구의 위성!'],['1m가 10cm래!','100cm 맞아!'],['출처가 없어요','원문 찾았다!'],['AI가 7×8은 54래','56 맞았어!'],['펭귄은 어류래','새였구나!']],
+[['주소도 넣어요?','주소 지웠어!'],['얼굴 사진 올릴래','얼굴 가렸어!'],['친구 실명 입력!','가명으로 변경!'],['비번을 물어봐!','입력 안 했어!']],
+[['첫 줄이 막혀요','한 줄 썼어요!'],['어디부터 고쳐?','한 곳 고쳤어!'],['단서 하나만!','다시 해볼게!'],['뭘 더 쓰지?','장면이 떠올라!']]]
+const names=['하늘','지우','유나','준','별','도윤'],hairs=['#3b3144','#8a422a','#262337','#533529','#623235','#302935'],shirts=['#ff705a','#6f9aff','#ffb4d9','#ffcf49','#a18bef','#5bd7be']
+function kid(i,face){
+let h=hairs[i],skin=['#ffd2a2','#f9ba88','#ca8051','#ffdbac','#efa877','#ffca96'][i]
+return `<svg class="kid" aria-hidden="true" viewBox="0 0 150 130" style="animation-delay:-${i*.34}s"><g stroke="#242039" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><g fill="${h}">${i===2?'<circle cx="31" cy="47" r="21"/><circle cx="119" cy="47" r="21"/>':i===4?'<rect x="21" y="20" width="108" height="90" rx="32"/>':i===1?'<path d="M45 28Q3 0 20 74Q42 63 45 28Z"/>':''}<rect x="27" y="8" width="96" height="83" rx="39"/></g><path d="M25 131Q22 86 75 87T125 131" fill="${shirts[i]}"/><path d="M58 92Q75 118 92 92" fill="#fff7d8"/><g fill="${skin}"><circle cx="31" cy="64" r="10"/><circle cx="119" cy="64" r="10"/><rect x="31" y="22" width="88" height="74" rx="32"/></g><path fill="${h}" d="${['M27 51Q19 1 72 7Q129 3 123 53L108 40L106 49L79 29L77 44L61 32Z','M27 49Q22 10 64 10Q113 0 124 50Q101 47 89 26Q69 48 27 49Z','M28 48Q23 6 75 9Q124 4 122 48H84L80 33L76 48Z','M28 46Q18 24 41 19L35 6L55 11L68 2L77 13Q120 1 124 48L94 32L65 44L70 33Z','M27 58Q20 5 75 7Q132 5 122 56L104 39L92 43L77 28Q69 45 27 58Z','M26 50Q23 9 59 13Q90 -6 110 21Q135 29 122 49Q105 34 88 41Q75 43 61 35Q42 48 26 50Z'][i]}"/><path d="M44 71h8m46 0h8" stroke="#ef876c" stroke-width="6"/>${face==='good'?'<path d="M49 60q7-11 14 0m24 0q7-11 14 0M64 70Q75 93 86 70Z" fill="#ff7975"/>':'<path d="M56 56v6m38-6v6" stroke-width="6"/>'+(face==='hot'||face==='bad'?'<ellipse cx="75" cy="76" rx="6" ry="7" fill="#e97668"/><path d="M49 51l11-4m30 0 11 4"/>':'<path d="M68 72q7 8 14 0" fill="none"/>')}${i===0||i===3?'<g fill="none" stroke-width="2.5"><circle cx="56" cy="60" r="13"/><circle cx="94" cy="60" r="13"/><path d="M69 60h12"/></g>':''}</g></svg>`
+}
+let seats=names.map((n,i)=>{let el=document.createElement('button');$('grid').append(el);el.onclick=()=>choose(i);return {el,i}})
+let lesson=0,lessonWait=false,lessonTimer,selected=-1,mode='demo',elapsed=0,next=0,heat=0,score=0,streak=0,peak=0,charge=0,freeze=0,solved=0,wrong=[],last=0,drag=null,audio=false,ctx,bag=[],rush=0,hold=false,hintUntil=0,record=0
+try{record=Number(localStorage.getItem('CAU_Classroom90'))||0}catch{}
+function beep(f,d=.11){if(!audio)return;try{ctx??=new AudioContext;ctx.resume();let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ctx.destination);o.start();o.stop(t+d)}catch{}}
+$('sound').onclick=()=>{audio=!audio;set('sound',audio?'소리 끄기':'소리 켜기');beep(700)}
+function paint(s,state='',msg=''){
+s.state=state;s.el.className=state;s.el.innerHTML='<div class="msg">'+msg+'</div>'+kid(s.i,state)+'<div class="desk"><b>'+names[s.i]+'</b></div><div class="life"></div>';s.el.setAttribute('aria-label',names[s.i]+' '+msg);s.life=s.el.lastChild}
+function pick(i){selected=i;keys.forEach((k,j)=>{k.classList.toggle('sel',i===j);k.setAttribute('aria-pressed',i===j)});set('hint',i<0?'말풍선에 맞는 카드 누르기':cards[i][0]+' 카드!')}
+function meter(){
+set('score',score);set('time',Math.ceil(90-elapsed));set('combo',streak);set('heat',heat+'%');$('fill').style.width=heat+'%';document.body.className=heat>=75?'danger':freeze>0?'freeze':''
+set('power',freeze>0?'❄ 정지 중 '+Math.ceil(freeze)+'초':charge===5?'❄ 5초 정지!':'❄ 시간 정지 '+charge+'/5');$('power').className=charge===5?'ready':''}
+function spawn(type,who){
+let pool=seats.filter(s=>!s.state);if(!pool.length)return
+let s=who===undefined?pool[Math.floor(Math.random()*pool.length)]:seats[who]
+if(type===undefined){if(!bag.length)bag=[0,1,2,3];type=bag.splice(Math.floor(Math.random()*bag.length),1)[0]}
+s.type=type;s.q=bank[type][mode==='demo'?0:Math.floor(Math.random()*bank[type].length)];s.ttl=s.max=mode==='demo'?99:8;paint(s,'hot',s.q[0]);beep(340,.07)}
+function tip(t,d=1.6){set('tip',t);hintUntil=elapsed+d}
+function burst(s,pts){
+let r=s.el.getBoundingClientRect(),a=document.createElement('div');a.className='float';a.textContent='+'+pts;s.el.append(a);setTimeout(()=>a.remove(),850)
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+for(let i=0;i<14;i++){let e=document.createElement('i');e.className='star';e.style.cssText='left:'+(r.left+r.width/2)+'px;top:'+(r.top+r.height/2)+'px;background:'+cards[i%4][3];document.body.append(e);e.animate([{transform:'translate(0,0)'},{transform:'translate('+(Math.random()*220-110)+'px,'+(Math.random()*180-145)+'px) rotate(280deg)',opacity:0}],{duration:640}).onfinish=()=>e.remove()}}
+function fail(s){wrong[s.type]++;heat=Math.min(100,heat+18);streak=0;paint(s,'bad',cards[s.type][0]+' 필요!');s.cool=1.3;tip('시간 초과! 혼란도 +18');beep(142,.3)}
+function choose(i){
+if(hold||!['demo','play'].includes(mode))return
+let s=seats[i];if(s.state!=='hot')return
+if(selected<0){tip(names[i]+'의 말풍선에 맞는 카드를 아래에서 눌러요!');return}
+if(selected!==s.type){
+if(mode==='demo'){tip('다시 도전! ‘'+cards[s.type][0]+'’ 카드를 눌러요.',99)}
+else{heat=Math.min(100,heat+10);wrong[s.type]++;streak=0;tip('앗! '+names[i]+'에게는 ‘'+cards[s.type][0]+'’ 카드! +10%');meter()}
+s.el.classList.add('bad');setTimeout(()=>s.el.classList.remove('bad'),280);beep(130,.23);pick(-1);if(heat>=100)end();return}
+pick(-1);paint(s,'good',s.q[1]);s.cool=1.1
+if(mode==='demo'){lessonWait=true;lesson++;keys.forEach(k=>k.classList.remove('guide'));score+=100;meter();tip('성공! '+names[i]+'의 문제 해결 · +100점',99);set('go','90초 교실 구조 시작 ▶');set('hint','잘했어요! 잠시만요');burst(s,100);beep(870);lessonTimer=setTimeout(practice,1450);return}
+solved++;streak++;peak=Math.max(peak,streak);charge=Math.min(5,charge+1);let pts=100+Math.min(10,streak-1)*15+Math.round(40*s.ttl/s.max);score+=pts;heat=Math.max(0,heat-4)
+tip(streak%5===0?'★ '+streak+'콤보! 시간 정지 버튼을 눌러요!':names[i]+' 해결!  +'+pts+'　·　'+streak+'콤보',1);burst(s,pts);beep(550+Math.min(streak,10)*46);meter()}
+function practice(){
+if(lesson>=4){lessonWait=false;mode='learned';keys.forEach(k=>k.disabled=true);tip('연습 완료! 아래 시작 버튼을 눌러요.',99);set('hint','실전은 0점부터 시작해요');set('go','▶ 90초 교실 구조 시작');$('go').focus({preventScroll:true});$('go').scrollIntoView({block:'nearest'});return}
+clearTimeout(lessonTimer);if(mode!=='demo')return
+lessonWait=false;seats.forEach(s=>paint(s));let n=lesson%4,i=[1,3,2,4][n];spawn(n,i);pick(-1)
+keys.forEach((k,j)=>k.classList.toggle('guide',j===n))
+tip('연습 '+(n+1)+'/4 · ‘'+cards[n][0]+'’ 카드를 눌러요!',99)
+set('hint','표시된 카드 한 번 누르기')
+}
+function fire(i,dest){
+if(hold||mode==='done')return
+if(mode==='learned'||lessonWait)return
+let pool=seats.filter(s=>s.state==='hot').sort((a,b)=>a.ttl-b.ttl)
+let s=dest?.state==='hot'?dest:pool.find(x=>x.type===i)||pool[0]
+let k=keys[i];k.classList.add('flash');setTimeout(()=>k.classList.remove('flash'),240)
+if(!s){pick(-1);tip('지금은 조용해요. 말풍선이 뜨면 눌러요!',.85);return}
+pick(i);choose(s.i)
+if(mode==='demo'&&!lessonWait)set('hint','아래에서 정답 카드 누르기')
+}
+function clearDrag(){if(drag?.ghost)drag.ghost.remove();drag=null;seats.forEach(s=>s.el.classList.remove('target'))}
+function at(e){return seats.find(s=>s.el.contains(document.elementFromPoint(e.clientX,e.clientY)))}
+let keys=cards.map(([name,sub,icon,color],i)=>{
+let k=document.createElement('button');k.style.setProperty('--c',color);k.innerHTML='<em>'+(i+1)+'</em><b>'+icon+'</b>'+name+'<small>'+sub+'</small>';$('cards').append(k)
+k.onpointerdown=e=>{if(hold||drag||lessonWait||mode==='learned'||e.button!==0)return;try{k.setPointerCapture(e.pointerId)}catch{};drag={id:e.pointerId,x:e.clientX,y:e.clientY};pick(i);beep(460,.05)}
+k.onpointermove=e=>{if(drag?.id!==e.pointerId)return
+if(!drag.ghost&&Math.hypot(drag.x-e.clientX,drag.y-e.clientY)>6){let g=document.createElement('div');g.textContent=name;g.className='fly';g.style.background=color;document.body.append(g);drag.ghost=g}
+if(drag.ghost){drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';let dest=at(e);seats.forEach(s=>s.el.classList.toggle('target',s===dest&&s.state==='hot'))}}
+k.onpointerup=e=>{if(drag?.id!==e.pointerId)return;let s=at(e),moving=!!drag.ghost;clearDrag();if(moving){if(s?.state==='hot')fire(i,s);else pick(-1)}else fire(i)}
+k.onpointercancel=()=>{clearDrag();pick(-1)};k.onclick=e=>{if(!e.detail)fire(i)};return k})
+$('power').onclick=()=>{if(mode!=='play'||hold||freeze>0)return;if(charge<5){tip('사건을 '+(5-charge)+'건 더 해결하면 충전돼요');return}freeze=5;charge=0;beep(1010);tip('시간 정지! 지금도 카드를 쓸 수 있어요.',.6);meter()}
+function start(){keys.forEach(k=>k.disabled=false);clearTimeout(lessonTimer);lessonWait=false;$('guide').hidden=true;$('power').disabled=false;keys.forEach(k=>k.classList.remove('guide'));
+$('modal').close();clearDrag();pick(-1);mode='play';hold=false;elapsed=heat=score=streak=peak=charge=freeze=solved=rush=0;wrong=[0,0,0,0];bag=[];next=3;last=performance.now();seats.forEach(s=>paint(s));$('go').hidden=true;set('pause','Ⅱ 정지');tip('혼란도 100%가 되기 전에 도와주세요!',2.7);spawn();meter();scrollTo(0,0)}
+$('go').onclick=start
+function run(dt){
+if(hold||mode!=='play')return
+if(freeze>0){freeze=Math.max(0,freeze-dt);meter();return}
+elapsed=Math.min(90,elapsed+dt)
+if(elapsed>=90){for(let s of seats)if(s.state==='hot')fail(s);end();return}
+for(let s of seats){if(s.state==='hot'){s.ttl-=dt;s.life.style.width=Math.max(0,100*s.ttl/s.max)+'%';s.el.classList.toggle('urgent',s.ttl<2);if(s.ttl<=0){fail(s);if(heat>=100){end();return}}}else if(s.state&&(s.cool-=dt)<=0)paint(s)}
+if(elapsed>=next&&elapsed<84){spawn();hintUntil=0;next=elapsed+2.8}
+if(elapsed>=25+rush*28&&rush<3){rush++;spawn();tip('⚡ 동시다발 질문! 급한 친구부터!',2)}
+if(elapsed>=hintUntil)set('tip',elapsed>83?'곧 종이 울려요! 남은 질문을 해결해요.':charge===5?'❄ 시간 정지 준비 완료! 필요할 때 눌러요.':'말풍선에 맞는 카드를 한 번 눌러요')
+meter()}
+function frame(t){run(Math.min(.25,Math.max(0,(t-last)/1000)));last=t;requestAnimationFrame(frame)}
+function modal(html){clearDrag();$('modal').innerHTML=html;$('modal').showModal()}
+function resume(){$('modal').close();last=performance.now();hold=false}
+function pause(){if(hold||mode==='done')return;hold=true;modal('<small>교실 생존 설명서</small><h2>말풍선에 카드를 던져요</h2><p>말풍선을 보고 아래 카드 한 장을 누르면 바로 해결돼요. 같은 문제가 여러 개면 가장 급한 학생부터 도와줘요. 특정 학생에게 직접 드래그하거나 숫자키 1~4도 쓸 수 있어요.</p><p>복사한 답 → 내 말로<br>수상한 답 → 사실 확인<br>이름·사진 → 정보 보호<br>막막한 친구 → 한 줄 힌트</p><p>오답 +10% · 시간 초과 +18% · 해결 −4%<br>혼란도 100%면 수업이 끝나요. 종이 울릴 때 남은 문제도 시간 초과예요. 5건 해결할 때마다 5초 동안 시간을 멈출 수 있어요.</p><button class="primary" onclick="resume()">교실로 돌아가기</button>'+(mode==='play'?'<button onclick="start()">다시 시작</button>':''))}
+$('pause').onclick=pause
+$('modal').oncancel=e=>{e.preventDefault();if(hold)resume()}
+document.onvisibilitychange=()=>{if(document.hidden&&mode==='play')pause()}
+document.onkeydown=e=>{if($('modal').open)return;if(mode!=='learned'&&'1234'.includes(e.key)&&e.key.length===1&&!e.repeat)fire(+e.key-1);if(e.key==='Escape')pause()}
+function end(){
+mode='done';meter();let win=heat<100;record=Math.max(record,score);try{localStorage.setItem('CAU_Classroom90',record)}catch{}
+let w=wrong.indexOf(Math.max(...wrong)),feedback=['AI 문장을 자기 말로 바꾸고 이유를 설명하게 해 보세요.','AI가 자신 있게 말해도 교과서나 원문에서 근거를 확인해요.','실명과 얼굴 사진 대신 가상 사례로 연습해요.','완성 답을 주기 전에 다음 시도를 돕는 질문 하나를 건네요.'][w]
+modal('<small>5학년 2반 · 수업 결과표</small><h2>'+(win?'교실을 구했어요!':'교실이 뒤집혔어요!')+'</h2><div class="rank">'+(win?(score>=6300?'S':score>=4500?'A':'B'):'C')+' <span style="font-size:26px">'+score+'점</span></div><p>해결 '+solved+'건　최고 '+peak+'콤보<br>혼란도 '+heat+'%　최고 점수 '+record+'</p><p>'+(wrong[w]?'<b>다음 시간엔 ‘'+cards[w][0]+'’</b><br>'+feedback:'모두 해결했어요! 다음에는 학생이 친구에게 직접 힌트를 주게 해 볼까요?')+'</p><button class="primary" onclick="start()">↻ 한 판 더</button><button onclick="location.reload()">처음으로</button><p>교실에서 AI를 어떻게 쓸까?<br>1주차에서 AI 활용 규범을, 2주차에서 글쓰기 피드백 방법을 배워 보세요.</p><a target="_blank" rel="noopener" href="https://www.kmooc.kr/view/course/detail/19997">중앙대 〈AI로 수업 혁신하기〉 보기 ↗</a>')}
+$('power').disabled=true;practice();meter();requestAnimationFrame(frame)
+</script></html>
